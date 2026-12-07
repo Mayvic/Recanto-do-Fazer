@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import logo from '../../assets/images/Recanto-Do-Fazer.png'
 
 const menuOpen = ref(false)
 const links = [
   { label: 'Início', to: '/' },
   { label: 'Pedagogia Waldorf', to: '/pedagogia-waldorf' },
   { label: 'Turmas', to: '/turmas' },
-  { label: 'Rotina', to: '/rotina' },
+  { label: 'Contraturno', to: '/contraturno' },
+  { label: 'Vivência', to: '/vivencia' },
+  { label: 'Escola Associativa', to: '/escola-associativa' },
   { label: 'Contato', to: '/contato' },
 ]
 </script>
@@ -15,8 +18,8 @@ const links = [
   <header class="site-header">
     <div class="header-inner container">
       <RouterLink class="brand" to="/" aria-label="Recanto do Fazer, página inicial">
-        <span class="brand-mark"><i class="ri-leaf-line" aria-hidden="true"></i></span>
-        <span class="brand-copy"><strong>recanto <em>do fazer</em></strong><small>ESCOLA WALDORF · NOVA IGUAÇU</small></span>
+        <span class="brand-mark"><img :src="logo" class="logo" alt=""></span>
+        <span class="brand-tagline">INICIATIVA WALDORF · NOVA IGUAÇU</span>
       </RouterLink>
 
       <nav class="desktop-nav" aria-label="Navegação principal">

@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
-import PlaceholderImage from '../components/common/PlaceholderImage.vue'
+import SchoolImage from '../components/common/SchoolImage.vue'
 import { turmas } from '../data/turmas'
 import { SCHOOL_ADDRESS, SCHOOL_DESCRIPTION, SCHOOL_NAME, SCHOOL_TAGLINE, INSTAGRAM_URL, MAPS_URL, WHATSAPP_URL } from '../data/contatos'
 import { canonicalHead, canonicalUrl } from '../data/seo'
 
 useHead({
-  title: `${SCHOOL_NAME} | Escola Waldorf em Nova Iguaçu`,
+  title: `${SCHOOL_NAME} | Iniciativa Waldorf em Nova Iguaçu`,
   link: canonicalHead('/'),
   meta: [
     { name: 'description', content: SCHOOL_DESCRIPTION },
-    { property: 'og:title', content: `${SCHOOL_NAME} — Escola Waldorf na Baixada Fluminense` },
+    { property: 'og:title', content: `${SCHOOL_NAME} — Iniciativa Waldorf na Baixada Fluminense` },
     { property: 'og:description', content: SCHOOL_DESCRIPTION },
     { property: 'og:type', content: 'website' },
     { name: 'theme-color', content: '#f7edcf' },
@@ -29,6 +29,15 @@ const highlights = [
   { icon: 'ri-heart-3-line', title: 'Cuidado próximo', text: 'Professora e auxiliar em cada turma' },
   { icon: 'ri-leaf-line', title: 'Comida de verdade', text: 'Alimentação natural e colorida' },
 ]
+
+const rhythmHighlights = [
+  { icon: 'ri-book-open-line', label: 'Histórias' },
+  { icon: 'ri-restaurant-line', label: 'Alimentação' },
+  { icon: 'ri-calendar-event-line', label: 'Épocas do ano' },
+  { icon: 'ri-plant-line', label: 'Horta' },
+  { icon: 'ri-music-2-line', label: 'Músicas' },
+  { icon: 'ri-palette-line', label: 'Artes' },
+]
 </script>
 
 <template>
@@ -37,7 +46,7 @@ const highlights = [
       <div class="hero-wash wash-yellow"></div><div class="hero-wash wash-green"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow"><i class="ri-sun-line" aria-hidden="true"></i> Um lugar para crescer com sentido</span>
+          <span class="eyebrow"><i class="ri-sun-line" aria-hidden="true"></i> Uma escola de crianças, feita para crianças</span>
           <h1>Aprender com as mãos, <span>florescer por inteiro.</span></h1>
           <p class="hero-lead">Uma infância com tempo para brincar, imaginar e descobrir o mundo — com presença, natureza e afeto.</p>
           <p class="hero-claim">{{ SCHOOL_TAGLINE }}.</p>
@@ -47,7 +56,13 @@ const highlights = [
           </div>
           <div class="hero-note"><i class="ri-map-pin-2-line" aria-hidden="true"></i> Nova Iguaçu, Baixada Fluminense</div>
         </div>
-        <div class="hero-art-wrap"><PlaceholderImage label="Ilustração aquarelada de um jardim com árvores e crianças brincando" variant="children" /><span class="art-sticker"><i class="ri-sparkling-2-line" aria-hidden="true"></i> Infância com presença</span></div>
+        <div class="hero-art-wrap">
+          <SchoolImage alt="Espaço da escola Recanto do Fazer" />
+          <span class="art-sticker">
+            <i class="ri-sparkling-2-line" aria-hidden="true"></i> 
+            Infância com presença
+          </span>
+        </div>
       </div>
       <div class="hero-bottom container"><span>Educação Infantil</span><i></i><span>Fundamental I</span><i></i><span>Natureza e comunidade</span></div>
     </section>
@@ -57,15 +72,15 @@ const highlights = [
     </div></section>
 
     <section class="section-pad intro-section"><div class="container intro-grid">
-      <div class="intro-art"><PlaceholderImage label="Ilustração aquarelada de um jardim escolar" variant="garden" /><span class="floating-leaf"><i class="ri-leaf-fill" aria-hidden="true"></i></span></div>
+      <div class="intro-art"><SchoolImage alt="Ambiente da escola Recanto do Fazer" /><span class="floating-leaf"><i class="ri-leaf-fill" aria-hidden="true"></i></span></div>
       <div class="section-copy"><span class="eyebrow">Educar é cultivar possibilidades</span><h2>Uma escola onde a infância pode <em>ser infância.</em></h2><p>A Pedagogia Waldorf olha para cada etapa do desenvolvimento com respeito. Aqui, o cotidiano combina ritmo, brincadeira, arte e convivência para que cada criança aprenda de forma viva.</p><p>Somos {{ SCHOOL_TAGLINE.toLowerCase() }}, em Nova Iguaçu: um espaço de encontros, vínculos e descobertas na Baixada Fluminense.</p><RouterLink to="/pedagogia-waldorf" class="text-link">Entenda a Pedagogia Waldorf <i class="ri-arrow-right-line" aria-hidden="true"></i></RouterLink></div>
     </div></section>
 
     <section class="section-pad classes-section"><div class="container"><div class="section-heading"><span class="eyebrow">Cada fase tem seu tempo</span><h2>Um caminho para cada <em>estação da infância.</em></h2><p>Grupos acolhedores e experiências adequadas ao momento de desenvolvimento de cada criança.</p></div>
-      <div class="class-card-grid"><article v-for="(turma, index) in turmas" :key="turma.name" class="class-card" :class="`tone-${turma.color}`"><span class="class-number">0{{ index + 1 }}</span><span class="class-icon"><i :class="turma.icon" aria-hidden="true"></i></span><h3>{{ turma.name }}</h3><p>{{ turma.description }}</p><div class="class-meta"><span><i class="ri-time-line" aria-hidden="true"></i>{{ turma.schedule }}</span><span><i class="ri-user-heart-line" aria-hidden="true"></i>{{ turma.age }}</span></div><RouterLink to="/turmas" class="text-link">Ver detalhes <i class="ri-arrow-right-line" aria-hidden="true"></i></RouterLink></article></div>
+      <div class="class-card-grid"><article v-for="(turma, index) in turmas" :key="turma.name" class="class-card" :class="`tone-${turma.color}`"><span class="class-number">0{{ index + 1 }}</span><span class="class-icon"><i :class="turma.icon" aria-hidden="true"></i></span><h3>{{ turma.name }}</h3><p>{{ turma.description }}</p><div class="class-meta"><span><i class="ri-time-line" aria-hidden="true"></i>{{ turma.schedule }}</span><span><i class="ri-user-heart-line" aria-hidden="true"></i>{{ turma.age }}</span></div><RouterLink :to="`/turmas#turma-${turma.slug}`" class="text-link">Saiba mais <i class="ri-arrow-right-line" aria-hidden="true"></i></RouterLink></article></div>
     </div></section>
 
-    <section class="section-pad rhythm-section"><div class="container rhythm-card"><div><span class="eyebrow">O dia a dia</span><h2>Ritmo que acolhe.<br><em>Espaço para descobrir.</em></h2><p>Histórias, movimento, atividades artísticas e tempo ao ar livre fazem parte de uma rotina que dá segurança e liberdade para aprender.</p><RouterLink class="button button-light" to="/rotina">Veja uma rotina-exemplo <i class="ri-arrow-right-line" aria-hidden="true"></i></RouterLink></div><div class="rhythm-art"><div class="sun-doodle"><i class="ri-sun-fill" aria-hidden="true"></i></div><div class="rhythm-note note-one"><i class="ri-book-open-line" aria-hidden="true"></i> Histórias</div><div class="rhythm-note note-two"><i class="ri-seedling-line" aria-hidden="true"></i> Natureza</div><div class="rhythm-note note-three"><i class="ri-palette-line" aria-hidden="true"></i> Criação</div></div></div></section>
+    <section class="section-pad rhythm-section"><div class="container rhythm-card"><div><span class="eyebrow">O dia a dia</span><h2>Ritmo que acolhe.<br><em>Espaço para descobrir.</em></h2><p>Histórias, movimento, atividades artísticas e tempo ao ar livre fazem parte de um ritmo que dá segurança e liberdade para aprender.</p><RouterLink class="button button-light" to="/turmas">Conheça o ritmo de cada turma <i class="ri-arrow-right-line" aria-hidden="true"></i></RouterLink></div><div class="rhythm-art"><div class="sun-doodle"><div class="rhythm-sun-image"><SchoolImage alt="Imagem da escola Recanto do Fazer no centro do sol de vivências" /></div></div><div v-for="(item, index) in rhythmHighlights" :key="item.label" class="rhythm-note" :class="`rhythm-note-${index + 1}`"><i :class="item.icon" aria-hidden="true"></i>{{ item.label }}</div></div></div></section>
 
     <section class="section-pad care-section"><div class="container care-grid"><div class="section-copy"><span class="eyebrow">Cuidado nos pequenos gestos</span><h2>Um ambiente pequeno, <em>um mundo de possibilidades.</em></h2><p>Turmas com até 10 crianças, acompanhadas por uma professora e uma auxiliar, favorecem relações próximas e atenção ao percurso de cada uma.</p><ul class="check-list"><li><i class="ri-checkbox-circle-fill" aria-hidden="true"></i> Alimentação natural, com frutas e legumes</li><li><i class="ri-checkbox-circle-fill" aria-hidden="true"></i> Opções de horário estendido até 15h ou 18h</li><li><i class="ri-checkbox-circle-fill" aria-hidden="true"></i> Atividades de contraturno para ampliar experiências</li></ul><RouterLink class="text-link" to="/turmas">Conheça as turmas e horários <i class="ri-arrow-right-line" aria-hidden="true"></i></RouterLink></div><div class="care-quote"><span class="quote-mark">“</span><p>Na infância, cada descoberta merece tempo, espaço e alguém que esteja verdadeiramente presente.</p><span class="quote-caption">Um princípio que inspira nosso cotidiano</span><div class="quote-flower"><i class="ri-flower-line" aria-hidden="true"></i></div></div></div></section>
 

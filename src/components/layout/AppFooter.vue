@@ -17,7 +17,9 @@ import { INSTAGRAM_URL, MAPS_URL, SCHOOL_ADDRESS, SCHOOL_NAME, SCHOOL_TAGLINE, W
         <h2>Explore</h2>
         <RouterLink to="/pedagogia-waldorf">Pedagogia Waldorf</RouterLink>
         <RouterLink to="/turmas">Nossas turmas</RouterLink>
-        <RouterLink to="/rotina">Rotina do dia a dia</RouterLink>
+        <RouterLink to="/contraturno">Contraturno</RouterLink>
+        <RouterLink to="/vivencia">Vivência</RouterLink>
+        <RouterLink to="/escola-associativa">Escola Associativa</RouterLink>
         <RouterLink to="/contato">Contato</RouterLink>
       </div>
       <div class="footer-address">

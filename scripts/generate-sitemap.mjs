@@ -10,7 +10,7 @@ try {
 const envSiteUrl = envFile.match(/^(?:VITE_)?SITE_URL\s*=\s*["']?([^"'\r\n#]*)/m)?.[1]
 const siteUrl = (process.env.SITE_URL || process.env.VITE_SITE_URL || envSiteUrl || '').trim().replace(/\/+$/, '')
 const outputDir = resolve('dist')
-const routes = ['/', '/pedagogia-waldorf', '/turmas', '/rotina', '/contato']
+const routes = ['/', '/pedagogia-waldorf', '/turmas', '/contraturno', '/vivencia', '/escola-associativa', '/contato']
 
 let robots = 'User-agent: *\nAllow: /\n'
 if (siteUrl) {

@@ -1,5 +1,5 @@
 export const SCHOOL_NAME = 'Recanto do Fazer'
-export const SCHOOL_TAGLINE = 'A primeira e única escola Waldorf da Baixada Fluminense'
+export const SCHOOL_TAGLINE = 'A primeira e única Iniciativa Waldorf da Baixada Fluminense'
 export const SCHOOL_ADDRESS = 'R. Ministro Lafaiete de Andrade, 1777 - Comendador Soares - Marco II, Nova Iguaçu - RJ, 26261-220'
 export const INSTAGRAM_URL = 'https://www.instagram.com/recantodofazer/'
 export const WHATSAPP_URL = 'https://wa.me/+5521996946737'
